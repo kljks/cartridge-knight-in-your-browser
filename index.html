@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>卡带骑士</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="cabinet">
+      <header class="marquee">
+        <p class="eyebrow">8-BIT ACTION / 1 PLAYER</p>
+        <h1>卡带骑士</h1>
+        <p class="tagline">故障史莱姆冲破电波裂缝，今夜只有你能守住像素王国。</p>
+      </header>
+
+      <section class="screen-frame" aria-label="游戏画面">
+        <canvas id="game" width="320" height="272">你的浏览器不支持 Canvas。</canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+      </section>
+
+      <section class="hud" aria-label="游戏信息">
+        <article class="hud-card">
+          <span class="hud-label">得分</span>
+          <strong id="score">000000</strong>
+        </article>
+        <article class="hud-card">
+          <span class="hud-label">波次</span>
+          <strong id="wave">01</strong>
+        </article>
+        <article class="hud-card">
+          <span class="hud-label">生命</span>
+          <strong id="lives">3</strong>
+        </article>
+        <article class="hud-card">
+          <span class="hud-label">护盾</span>
+          <strong id="shield">0</strong>
+        </article>
+        <article class="hud-card">
+          <span class="hud-label">最高</span>
+          <strong id="best">000000</strong>
+        </article>
+      </section>
+
+      <section class="legend" aria-label="操作说明">
+        <span>移动: 方向键 / WASD</span>
+        <span>攻击: Z / J / 右键</span>
+        <span>近战: C / L / 左键</span>
+        <span>冲刺: 空格 / X / K</span>
+        <span>必杀: E (能量满)</span>
+        <span>开始: Enter / START</span>
+      </section>
+    </section>
+
+    <section class="touch-panel" aria-label="触屏按键">
+      <div class="dpad">
+        <button class="touch-button touch-small touch-up" data-action="up" aria-label="向上">▲</button>
+        <button class="touch-button touch-small touch-left" data-action="left" aria-label="向左">◀</button>
+        <button class="touch-button touch-small touch-right" data-action="right" aria-label="向右">▶</button>
+        <button class="touch-button touch-small touch-down" data-action="down" aria-label="向下">▼</button>
+      </div>
+
+      <div class="action-pad">
+        <button class="touch-button touch-action a-button" data-action="fire" aria-label="攻击">A</button>
+        <button class="touch-button touch-action b-button" data-action="dash" aria-label="冲刺">B</button>
+        <button class="touch-button start-button" data-action="start" aria-label="开始">START</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Framework modules (load order matters) -->
+  <script src="src/config.js"></script>
+  <script src="src/utils.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/state.js"></script>
+  <script src="src/entities.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/scenes.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
